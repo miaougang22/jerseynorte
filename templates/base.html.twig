@@ -1,17 +1,110 @@
 <!DOCTYPE html>
 <html>
-    <head>
-        <meta charset="UTF-8">
-        <title>{% block title %}Welcome!{% endblock %}</title>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
-        {% block stylesheets %}
-        {% endblock %}
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Tshirt Shop{% endblock %}</title>
+    <link rel="stylesheet" href="{{ asset('assets/styles/app.css') }}">
+<style>
+        html, body {
+            height: 100%;
+            margin: 0;
+        }
 
-        {% block javascripts %}
-            {% block importmap %}{{ importmap('app') }}{% endblock %}
-        {% endblock %}
-    </head>
-    <body>
-        {% block body %}{% endblock %}
-    </body>
+        body {
+            display: flex;
+            flex-direction: column;
+            font-family: Arial, sans-serif;
+            background-color: #f9f9f9;
+        }
+
+        nav {
+            background-color: #333;
+            padding: 10px 20px;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-right: 15px;
+            font-weight: bold;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+        .nav-left, .nav-right {
+            display: flex;
+            align-items: center;
+        }
+        #logo {
+            width: 75px;
+            padding: 10px 20px;
+        }
+
+        .container {
+            flex: 1; /* prend tout l’espace disponible */
+            display: flex;
+            flex-direction: column;
+            justify-content: center; /* centre verticalement */
+            align-items: center; /* centre horizontalement */
+            text-align: center;
+        }
+
+        footer {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            background-color: #333;
+            color: white;
+            padding: 15px;
+            position: fixed
+               bottom: 0;
+                left: 0;;
+        }
+
+        footer input {
+            padding: 8px;
+            border-radius: 4px;
+            border: none;
+            width: 200px;
+        }
+
+        footer img {
+            width: 24px;
+            height: 24px;
+            filter: invert(1); /* rend le logo blanc si noir */
+        }
+        </style>
+</head>
+<body>
+<nav>
+    <div class="nav-left">
+        <img id="logo" src="https://images.unsplash.com/photo-1585944374711-d6221223317b?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="">
+        <a href="{{ path('app_index') }}">Accueil</a>
+        <a href={{ path('app_home') }}>Nos produits</a>
+        <a href=""> Mes commandes</a>
+        <a href="">S'identifier</a>
+        
+
+    </div>
+    <div class="nav-right">
+        <a href="{{ path('app_cart') }}">Panier 🛒</a> 
+        <a href="">Wishlist ❤️</a>
+        <a href="">Currency 💲</a>
+    </div>
+</nav>
+
+<div class="container">
+<section>
+<img src="" alt=""></section>
+    {% block body %}{% endblock %}
+</div>
+
+<footer>
+<input type="email" placeholder="Inscrivez-vous à notre newsletter">
+<img src="{{ asset('assets/images/instagram-logo-bold.svg') }}" alt="Instagram" />
+</footer>
+</body>
 </html>
